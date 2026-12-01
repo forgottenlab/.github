@@ -1,13 +1,13 @@
 <!--
-维护者优先使用简洁英文标题，按实际改动选择合适的 Conventional Commits 前缀，省去 (#N)。
-两项固定章节写明实际改动与检查结果，未运行测试请说明。无重要边界时删除“范围与限制”。
-维护者以中文为主的正文在末尾写简短英文摘要，全英文正文删除该章节。
-外部贡献者可使用英文或简体中文，英文摘要可选。项目明确约定优先。
+维护者使用准确的英文 Conventional Commits 标题，省去 (#N)。正文默认简体中文，全英文也可。
+说明实际改动，区分本地验证与 GitHub CI，写清失败、跳过和未验证事项。无重要边界时删除“范围与限制”。
+中文为主的维护者正文以简短 English Summary 收尾。说明实际行为、重要边界和必要验证，让摘要可独立理解。平台来源页脚可随后保留。
+全英文正文删除英文摘要段。外部贡献者可用英文或简体中文，摘要可选。遵循项目明确约定，删除未使用的占位符。
 
-Maintainers should prefer a concise English title with a Conventional Commits prefix that fits the change, without (#N).
-Describe the actual changes and checks in the first two sections. State if tests were not run. Remove Scope and limitations when irrelevant.
-End primarily Chinese maintainer PRs with a brief English summary. Remove that section for an English body.
-External contributors can use English or Simplified Chinese and may omit the summary. Follow explicit project conventions.
+Use an accurate English Conventional Commits title without (#N). Maintainers default to Simplified Chinese prose and may use English throughout.
+Describe actual changes. Distinguish local checks from GitHub CI and report failures, skips, and unverified items. Remove Scope and limitations when irrelevant.
+For primarily Chinese maintainer PRs, end the technical text with a standalone English summary of actual behavior, important limits, and essential verification. Platform attribution footers may follow.
+Remove the summary section for entirely English bodies. External contributors may use English or Simplified Chinese and omit the summary. Follow explicit project conventions and remove unused placeholders.
 -->
 
 ## 改动 / What changed

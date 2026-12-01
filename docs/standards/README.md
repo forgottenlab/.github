@@ -70,13 +70,13 @@ type: short description
 | `ci` | Automation setup |
 | `style` | Formatting only |
 
-`feat`, `fix`, and `docs` cover most commits. Add `build`, `ci`, or `style` only when they fit. Mark published versions with tags and keep release preparation under the type that describes the work. For new commits in ForgottenLab’s public technical projects, use a short, imperative English Conventional Commits subject from the first `git commit`. Each commit should capture one coherent change. Keep accurate historical messages in their original language. This guidance applies to maintainers and development assistants, with project and upstream exceptions and no mandatory linting.
+`feat`, `fix`, and `docs` cover most commits. Add `build`, `ci`, or `style` only when they fit. Mark published versions with tags and keep release preparation under the type that describes the work. For new commits in ForgottenLab’s public technical projects, use a short, imperative English Conventional Commits subject from the first `git commit`. Each commit should capture one coherent change. Omit the PR suffix (#N) and unnecessary Issue or PR numbers from the subject. Keep accurate historical messages in their original language. This guidance applies to maintainers and development assistants, with project and upstream exceptions and no mandatory linting.
 
 Ordinary commits and squash commits use the same body rules. Decide from the actual change, regardless of the type prefix.
 
 - **Subject only.** Leave the body empty when the subject and diff explain the change and there is no lasting context to record. Common examples include typos, small documentation or UI changes, routine dependency updates, and fixes with an obvious cause.
-- **Subject and body.** Add one to three short paragraphs, or a few bullets, for non-obvious behavior or root causes, design or architecture decisions, compatibility, security or permissions, migration, rollback, or essential verification. Prefer concise English for new text and use Simplified Chinese when useful. Keep accurate existing text in its original language. Commit bodies have no fixed headings or translation requirement. Keep the PR template, `English Summary`, full test checklist, and handoff in their own records.
-- Preserve real, verified Git trailers, including existing valid `Co-authored-by` entries. Add attribution only when it is verified.
+- **Subject and body.** Add one to three short paragraphs, or a few bullets, for non-obvious behavior or root causes, design or architecture decisions, compatibility, security or permissions, migration, rollback, or essential verification. Write new technical bodies in concise English. Published history keeps its original messages. Apply the merge rules to any new squash prepared from older non-English text. Commit bodies have no fixed headings or translation requirement. Keep PR sections, repeated subjects, full test lists, handoffs, session records, and interim notes in their own records.
+- Preserve real, verified Git trailers, including existing valid `Co-authored-by` entries. Keep required trailers even when the technical body is empty. Add attribution only when it is verified.
 
 **Subject only.** `fix: keep the Basic sidebar brand title unclipped` was the final [LaunchFlow #4](https://github.com/forgottenlab/launchflow/pull/4) message. Its Extended description was empty.
 
@@ -183,51 +183,59 @@ A pull request is optional for ordinary solo work.
 
 Open one for a substantial change, a checkpoint before merging, or an external contribution. No independent reviewer is required. The author may merge their own pull request. Describe what changed and how it was checked.
 
-In ForgottenLab's own public technical projects, maintainers should prefer a concise, accurate English PR title that describes the change that would be merged. Prefer a Conventional Commits prefix that fits the actual work, such as `feat: add read-only setup planning`, `fix: prevent concurrent installer launches`, or `docs: clarify installation requirements`. PR prefixes are recommended, and project-specific rules can take precedence. Use the Issue title to describe the problem and the native Issue Type to classify it.
+In ForgottenLab's public technical projects, maintainers use a concise English Conventional Commits PR title that describes the actual change. Use the type that fits and omit `(#N)`. An Issue records the problem or request, evidence, and acceptance criteria. A commit records one coherent change and its durable technical context. The PR records the proposed change, design reasons, verification, compatibility, and risk. The merge method determines which messages enter Git history.
 
-The PR title and body can use different languages. Maintainers usually write technical details in Simplified Chinese and can also write in English. End a primarily Chinese body with a brief `## English Summary` covering the main changes, verification results, or relevant limits. An English body can stand on its own. External contributors can use either English or Simplified Chinese, and their English summary is optional. Accept both languages without mandatory language checks or full translations.
-
-`.github/pull_request_template.md` prefills the description. A repository can provide its own pull request template to override this default.
+Maintainers default to Simplified Chinese technical prose. An entirely English PR is also allowed. External contributors can use English or Simplified Chinese, with an optional English summary. Follow explicit project conventions and local templates. The central defaults require neither full translations nor automated language checks.
 
 ### Preparing the commit and pull request
 
 Keep each PR to one coherent change. Prefer one complete commit for a small fix, self-contained feature, or work that fits one commit. Multiple commits are fine for complex work, staged verification, or independently useful changes. Get authorization before amending, rebasing, or force-pushing. Before opening a PR, check the actual commit messages, commit count, and standalone PR body against their respective rules.
 
-Use the PR body as the durable review record. Follow the [default PR template](../../.github/pull_request_template.md) or the project’s local template.
+Follow the [default PR template](../../.github/pull_request_template.md) or the project's local template.
 
-- `## 改动 / What changed` is required. Describe the actual change and explain its reason or implementation when useful.
-- `## 检查 / How it was checked` is required. Report actual checks and results, including when tests were not run.
-- `## 范围与限制 / Scope and limitations` is optional. Keep it for compatibility, safety, unfinished work, or release boundaries. Remove it when irrelevant.
-- `## English Summary` comes last for primarily Chinese maintainer PRs. Remove it for English bodies. It is optional for external contributors.
+- `## 改动 / What changed` is required. Describe the actual changes and their reasons when useful.
+- `## 检查 / How it was checked` is required. Separate local results from GitHub CI. Report failures, skips, and unverified items accurately.
+- `## 范围与限制 / Scope and limitations` is optional. Keep it for material compatibility, safety, unfinished work, or release boundaries.
+- `## English Summary` is required for primarily Chinese maintainer PRs. Make it the last human-written technical section. A platform-generated provenance footer may follow. Remove it for entirely English PRs.
 
-Small PRs can use one line per required section. Larger ones can add subheadings, lists, tables, or evidence under those sections. For example, [PathPilot #10](https://github.com/forgottenlab/pathpilot/pull/10) uses Chinese to explain the read-only setup preview and checks, states the limits of that preview, and closes with a short English summary.
+Write the English summary so it stands on its own. Cover the actual behavior, durable technical limits, and any essential verification supported by the diff and recorded evidence. Omit the full test list, unnecessary local paths, and sensitive environment details. Keep enough context for PR readers. A change that needs a commit body can reuse the summary text after review. A simple change can still have a title-only commit.
 
-When a PR targets the default branch and should close an Issue, put `Fixes #N` or `Closes #N` in its body. Use `Refs #N` in a commit body when the link helps future readers.
+Small PRs can use one line per required section. Larger ones can use subheadings, lists, tables, and evidence. Remove unused headings and placeholders. When a PR targets the default branch and should close an Issue, put `Fixes #N` or `Closes #N` in its body. Use `Refs #N` in a commit body when useful.
 
-### Squash messages
+### Merge methods and messages
 
-For one logical change, consider Squash and merge. Keep the native merge option for changes whose commits should remain independently visible. Keep **Default message** as the per-repository squash setting under **Settings → General → Pull Requests**. GitHub’s native merge-commit prefill (`Merge pull request #… from …`) remains valid for a regular merge.
-
-| GitHub squash setting | Prefill |
+| Method | Use and final message |
 |---|---|
-| **Default message**, one commit | Original commit subject and body |
-| **Default message**, multiple commits | PR title and commit list |
-| **Pull request title and description** | PR title and body |
+| Squash and merge | Prefer for one logical change. Use an English Conventional Commits subject for the whole change and remove a prefilled `(#N)`. Follow the body decision below. |
+| Create a merge commit | Preserve distinct commits and branch topology when they matter. GitHub's native `Merge pull request #N from ...` is valid. Leave the merge body empty by default or add brief English integration context. Keep detailed technical notes in their original records. |
+| Rebase and merge | Keep the individual logical messages. GitHub creates new commit SHAs and updates committer information. A rebase adds no separate squash body and remains subject to authorization, branch protection, and rulesets. |
 
-Treat the prefill as a starting point. Use one concise English Conventional Commits subject for the logical change. Leave `(#N)` off new ordinary commit subjects and PR titles, and remove a prefilled suffix before confirming a squash. Keep existing history intact. See [GitHub’s squash message options](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/configuring-commit-squashing-for-pull-requests).
+Keep **Default message** as the recommended per-repository squash setting. With one commit it uses the original title and body. With multiple commits it uses the PR title and commit list. **Pull request title and description** uses the PR title and body. Review the final fields for the chosen method. Repositories can keep multiple merge methods enabled. See [GitHub's squash settings](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/configuring-commit-squashing-for-pull-requests) and [merge methods](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges).
 
-- **One commit.** Reuse the complete message when it follows the [commit rules](#4--commits). An empty original body can leave **Extended description** blank. Keep useful technical context in its existing language. Make minimal edits for inaccuracy, duplication, stray PR headings, or irrelevant intermediate notes. Retain any unique details from an English summary and preserve valid Git trailers.
-- **Multiple commits.** Write one subject for the whole change. Add an Extended description only when the [same body rules](#4--commits) call for it. Synthesize durable facts from the diff and commits. Leave out the generated commit list, the full PR body, and standalone Squash or English summary sections.
+1. Apply the [commit body rules](#4--commits) first. Leave the technical body empty when the subject and diff suffice. Preserve necessary verified trailers even with an empty technical body.
+2. For a single commit with an accurate, sufficient English message, reuse it in full. If the original has only a subject but needs a body, start with the PR English Summary. For a Chinese original, prepare a concise English body from the original, summary, and diff. Carry across unique technical information from the original.
+3. For multiple commits, review the relevant messages and the combined diff. Use the summary when it accurately covers the whole change and add missing rationale, limits, or essential verification. Correct stale claims.
+4. When reusing a summary, copy its text alone. Keep the heading, full PR body, and generated commit list out of Git history. Preserve all necessary verified trailers without duplication.
 
-**Reuse example.** [PathPilot #11](https://github.com/forgottenlab/pathpilot/pull/11) landed with `feat: add automatic Windows path discovery to setup plans` and a Chinese body covering discovery priority, safety checks, and the read-only boundary. If a single original commit already contains accurate technical context like this, reuse it in Chinese. In the actual PR the original commit had no body, and the final squash added that context.
+### Attribution and authorized CLI use
 
-Before confirming, check the diff, verification, merge readiness, final message, and author and co-author attribution.
+PR creator, Git Author, and Committer are separate roles. `Co-authored-by` records a verified co-author. `Signed-off-by` is a personal attestation, so never invent or add someone else's sign-off. `Assisted-by: Codex` is optional when the participation is verified and worth recording. It is a text trailer with no GitHub co-author or contribution-count guarantee. Preserve verified existing attribution, including Cursor trailers. Preserve useful platform footers and HTML provenance markers after checking links and public information. Each assistant uses its own native markers where applicable. An AI statement is optional. Omit promotional copy and assistant-specific labels. Never invent a participant or email address, and leave existing Git authorship intact.
+
+Before merging, verify the repository, PR number, base branch, exact head SHA, diff, checks, readiness, final message, and explicit user authorization. Previewing a message does not grant merge authorization. Use `gh pr view`, `gh pr diff`, and `gh pr checks` for read-only checks. Once authorized, for a squash with a reviewed body file, use:
+
+```powershell
+gh pr merge $number --repo $repo --squash --subject $subject --body-file $bodyFile --match-head-commit $headSha
+```
+
+Check `gh pr merge --help` for the installed version and honor the repository's queue, protection, and approval requirements. Review the final message in the merge dialog when a title-only message or the repository's workflow makes the CLI outcome uncertain. See the [GitHub CLI manual](https://cli.github.com/manual/gh_pr_merge).
 
 ### Guidance for development assistants
 
-Before the first commit, read the project’s applicable instructions and its referenced commit rules. In a handoff, identify the record you are preparing. For a PR, provide **PR Title** and **PR Body**. For a squash, provide **Commit message** and **Extended description**, explicitly say to leave the description blank when appropriate, and supply one copy-ready version. Apply the same workflow across assistants.
+In ForgottenLab repositories, read applicable project instructions and [central commit rules](#4--commits) before the first commit, and reread this section before opening a PR or preparing a merge message. Use project or task links to make the handbook discoverable. For upstream work, read the target project's rules first.
 
-GitHub uses the [central community defaults](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file) for supported files when a project does not supply its own. Those defaults are served by GitHub and are absent from the project clone. For assistant discovery, link this handbook’s commit and PR sections from instructions the chosen assistant actually loads, or include the links in the task and ask it to read them before committing.
+GitHub serves [supported community defaults](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file) when the project lacks its own. They do not appear in its clone. An assistant's native instruction discovery is separate. Put the handbook link in an instruction file the chosen assistant actually reads, or supply it explicitly in the task.
+
+For handoff, provide one proposed version. Use **PR Title** and **PR Body** for a PR, and **Merge method**, **Commit message**, and **Extended description** for a squash. Say to leave the description empty when appropriate. For a regular merge or rebase, identify the chosen method and whether it creates a separate message.
 
 ### Contributing to other projects
 

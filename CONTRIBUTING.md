@@ -26,17 +26,17 @@ Issue 标题与正文可以使用不同语言。公开技术项目的维护者�
 
 An issue title and body can use different languages. Maintainers of public technical projects should prefer English titles, subject to the project's own policy. End a maintainer-written Chinese issue body with a brief **English Summary**.
 
-维护者优先使用简洁的英文 PR 标题，建议按实际变更使用 Conventional Commits 前缀。PR 正文可用中文或英文，维护者以中文为主的正文在末尾附简短的 **English Summary**。向其他项目贡献时，遵循目标项目的要求和惯例。
+自有公开项目的维护者使用英文 Conventional Commits PR 标题，正文默认简体中文，末尾附可独立理解的英文摘要。允许全英文正文。向其他项目贡献时，遵循目标项目的要求和惯例。
 
-Maintainers should prefer concise English PR titles with a Conventional Commits prefix that fits the change. PR bodies can be in Chinese or English. End a primarily Chinese maintainer body with a brief **English Summary**. Follow the target project's requirements and conventions when contributing elsewhere.
+In owned public projects, maintainers use an English Conventional Commits PR title. Default to Simplified Chinese prose and end it with a standalone English summary. An entirely English body is also allowed. Follow target project requirements and conventions when contributing elsewhere.
 
 外部贡献者可用英文或简体中文提交 Issue 和 PR，英文摘要可选。全文翻译对所有人都是可选的。
 
 External contributors can use English or Simplified Chinese for issues and PRs, with an optional English summary. Full translations are optional for everyone.
 
-首次提交前阅读工程手册的提交与 PR 章节。小型变更的提交正文可留空，复杂变更优先用简短英文记录长期有用的技术背景。创建 PR 前分别核对提交消息和 PR 正文。建议在开发助手实际读取的项目指令或任务中链接手册。
+首次提交、创建 PR 或准备合并前，阅读适用的工程手册章节。新写的提交技术正文使用简洁英文，简单变更可只写标题并保留有效 trailers。创建 PR 前分别核对提交消息和 PR 正文，准备合并时审核英文摘要是否适合复用。
 
-Read the handbook’s commit and PR sections before the first commit. A simple change can use a subject alone. For a complex change, prefer a brief English body for durable technical context. Review commit messages and the PR body separately before opening the PR. Link the handbook in the task or project instructions that the assistant reads.
+Read the applicable handbook sections before the first commit, opening a PR, or preparing a merge. Write new technical commit bodies in concise English. Simple changes can use a subject alone, with valid trailers where needed. Review commit messages and PR text separately, and check whether the English summary is suitable for reuse when preparing a merge.
 
 使用 GitHub 原生状态与关闭原因跟踪 Issue。语言和关闭细则以工程手册为准。
 
