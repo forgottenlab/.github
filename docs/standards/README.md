@@ -261,7 +261,7 @@ Keep raw CI logs and large build outputs in Actions artifacts or an appropriate 
 
 Tag a version when it is meaningful to you or to a user. Skip tags for typos, private notes, and unfinished work.
 
-Use semantic versions, `MAJOR.MINOR.PATCH`:
+Use semantic versions, `MAJOR.MINOR.PATCH`. Write the Git tag as `vMAJOR.MINOR.PATCH`. Do not use calendar versions such as `v26.12.1`.
 
 | Part | Change |
 |---|---|
@@ -269,18 +269,28 @@ Use semantic versions, `MAJOR.MINOR.PATCH`:
 | MINOR | Compatible new behavior |
 | PATCH | A compatible fix |
 
+For example, `v0.2.0` adds compatible behavior, and a later fix is `v0.2.1`. A pre-release adds a hyphenated suffix, such as `v0.2.0-beta.1`, and the matching GitHub Release is marked as a pre-release. The first public tag may be `v1.0.0` or `0.y.z`, such as `v0.1.0`. Do not rewrite a tag that is already published.
+
+Prefer annotated tags from here on. The tag message uses `project display name vversion`:
+
 ```bash
-git tag -a v0.1.0 -m "First usable version"
-git push origin v0.1.0
+git tag -a v1.0.0 -m "Codex AGENTS Playbook v1.0.0"
+git push origin v1.0.0
 ```
 
-When a version is worth publishing, run the relevant checks, update the CHANGELOG if the project keeps one, create the tag, then create the Release.
+When a version is worth publishing, run the relevant checks, update the CHANGELOG if the project keeps one, create an annotated tag, then create the Release. If the project keeps a CHANGELOG, the tag points at the commit that already contains that version section.
 
 Create a GitHub Release when users need notes or downloadable files. A tag can exist without a Release. Early versions can ship source first. Put published binaries on the Release, and keep generated build output out of source history.
 
-Keep a CHANGELOG once people follow versions. Early private work can rely on Git history and Release notes.
+Name the Release `project display name vversion`, for example `Codex AGENTS Playbook v1.0.0`. Maintainer-written notes start in Simplified Chinese and end the human-written text with a self-contained `## English Summary`. Write for users. Do not paste the whole CHANGELOG.
+
+Keep a CHANGELOG once people follow versions. Record changes that matter to users. It is not a dump of the Git log, and a GitHub Release does not replace it. Early private work can rely on Git history and Release notes.
+
+A pull request that only prepares the CHANGELOG still uses the central template, including `## 改动 / What changed` and `## 检查 / How it was checked`. Commit messages and merge methods stay with [section 4](#4--commits) and [section 6](#6--pull-requests).
 
 Use GitHub Packages only when the project publishes a library or an installable build.
+
+For tag form, CHANGELOG style, how docs or scripts repositories differ from repositories that ship installable assets, and Release body examples, see the [Tag and GitHub Release Standard](RELEASE.md).
 
 ## 9. 📝 Documentation
 

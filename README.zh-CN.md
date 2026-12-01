@@ -12,6 +12,8 @@ ForgottenLab 的轻量 Git 与 GitHub 工程实践手册。
 - [Engineering Handbook (English)](docs/standards/README.md)
 - [开源许可证统一规范（简体中文）](docs/standards/LICENSING.zh-CN.md)
 - [Licensing Standard (English)](docs/standards/LICENSING.md)
+- [版本、标签与 GitHub Release 规范（简体中文）](docs/standards/RELEASE.zh-CN.md)
+- [Tag and GitHub Release Standard (English)](docs/standards/RELEASE.md)
 - [Contributing / 贡献指南](CONTRIBUTING.md)
 
 ## 🧭 工程理念

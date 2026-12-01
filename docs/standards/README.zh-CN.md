@@ -279,7 +279,7 @@ CI 原始日志和大体积构建产物优先放在 Actions Artifacts 或合适�
 
 版本对你或对使用者有意义时再打标签。错别字、私人笔记和未完成的试验不必发版。
 
-使用语义化版本 `MAJOR.MINOR.PATCH`：
+使用语义化版本 `MAJOR.MINOR.PATCH`，Git 标签写成 `vMAJOR.MINOR.PATCH`。不使用日历版本，例如 `v26.12.1`。
 
 | 部分 | 何时增加 |
 |---|---|
@@ -287,20 +287,28 @@ CI 原始日志和大体积构建产物优先放在 Actions Artifacts 或合适�
 | MINOR | 向后兼容的新行为 |
 | PATCH | 向后兼容的修复 |
 
-例如，`v0.2.0` 增加了兼容的新能力；随后的小修复是 `v0.2.1`。
+例如，`v0.2.0` 增加了兼容的新能力；随后的小修复是 `v0.2.1`。先行版本在补丁号后加连字符，例如 `v0.2.0-beta.1`，对应的 GitHub Release 勾选 pre-release。首个公开标签可以是 `v1.0.0`，也可以是 `0.y.z`，例如 `v0.1.0`。已发布的标签不改写。
+
+此后优先使用附注标签。标签说明写成 `项目显示名 v版本`。例如：
 
 ```bash
-git tag -a v0.1.0 -m "First usable version"
-git push origin v0.1.0
+git tag -a v1.0.0 -m "Codex AGENTS Playbook v1.0.0"
+git push origin v1.0.0
 ```
 
-值得发布时，按这个顺序：运行相关检查，若项目维护 CHANGELOG 就先更新它，然后打标签，再创建 Release。
+值得发布时，按这个顺序：运行相关检查，若项目维护 CHANGELOG 就先更新它，然后打附注标签，再创建 Release。项目维护 CHANGELOG 时，标签指向已经包含该版本段的提交。
 
 使用者需要说明或可下载文件时，再创建 GitHub Release。标签可以单独存在。早期版本可以只发布源码。对外提供的二进制放在 Release 上，生成的构建目录留在源码历史之外。
 
-有人会追随版本时，再维护 CHANGELOG。早期的私人项目用 Git 历史和 Release 说明就够。
+Release 标题使用 `项目显示名 v版本`，例如 `Codex AGENTS Playbook v1.0.0`。维护者撰写的正文默认简体中文在前，人工正文以能独立阅读的 `## English Summary` 结束。面向使用者写说明，不要整段粘贴 CHANGELOG。
+
+有人会追随版本时，再维护 CHANGELOG。它记录对使用者有意义的变更，不是 git 日志的堆叠；GitHub Release 也不能代替它。早期的私人项目用 Git 历史和 Release 说明就够。
+
+只准备 CHANGELOG 的 Pull Request 仍使用中央模板，包括 `## 改动 / What changed` 和 `## 检查 / How it was checked`。提交说明和合并方式继续遵守[第 4 节](#4--提交说明)和[第 6 节](#6--pull-request)。
 
 Package 同样按需使用。没有分发库或安装包的项目，不必配置软件包发布。
+
+标签形式、CHANGELOG 写法、文档或脚本仓库与安装包仓库的差别，以及正文示例，见[版本、标签与 GitHub Release 规范](RELEASE.zh-CN.md)。
 
 ## 9. 📝 文档
 

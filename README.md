@@ -12,6 +12,8 @@ These are practical recommendations for personal development, learning, and poss
 - [工程手册（简体中文）](docs/standards/README.zh-CN.md)
 - [Licensing Standard (English)](docs/standards/LICENSING.md)
 - [开源许可证统一规范（简体中文）](docs/standards/LICENSING.zh-CN.md)
+- [Tag and GitHub Release Standard (English)](docs/standards/RELEASE.md)
+- [版本、标签与 GitHub Release 规范（简体中文）](docs/standards/RELEASE.zh-CN.md)
 - [Contributing / 贡献指南](CONTRIBUTING.md)
 
 ## 🧭 Engineering Philosophy
