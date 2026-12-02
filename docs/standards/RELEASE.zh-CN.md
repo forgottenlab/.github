@@ -192,6 +192,7 @@ Move the Unreleased notes for 1.0.1 into a dated 1.0.1 section and leave an empt
 ## 9. 📖 参考来源
 
 - 工程手册第 4、6、8 节：[README.zh-CN.md](README.zh-CN.md)
+- [Release 正文模板](../templates/release-notes.md)，供排版时参考。
 - 中央 PR 模板：[.github/pull_request_template.md](../../.github/pull_request_template.md)
 - 约定式提交 1.0.0：https://www.conventionalcommits.org/zh-hans/v1.0.0/
 - 语义化版本 2.0.0：https://semver.org/lang/zh-CN/

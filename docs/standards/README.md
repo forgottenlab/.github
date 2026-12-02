@@ -296,7 +296,7 @@ For tag form, CHANGELOG style, how docs or scripts repositories differ from repo
 
 A public README should say what problem the project solves, what it does not do, how to use it, and which license applies. Add features, install steps, configuration, examples, tests, and a roadmap when they help. Explain a command before asking someone to run it.
 
-Use `README.md` and `README.zh-CN.md`, linked at the top, when both languages are useful. Detailed notes can stay in one language.
+See the [Documentation Design Standard](DOCUMENTATION.md) for bilingual filenames and navigation, badges, shared components, and optional AI reading indexes. Detailed notes can stay in one language.
 
 Add `CONTRIBUTING` when other people send changes. It can point to this handbook.
 

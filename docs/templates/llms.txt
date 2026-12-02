@@ -1,0 +1,37 @@
+# {{PROJECT_DISPLAY_NAME}}
+
+> {{SHORT_ENGLISH_PROJECT_DESCRIPTION}}
+
+{{CURRENT_RELEASE_AND_DEVELOPMENT_SCOPE_IF_VERIFIED}}
+{{IMPORTANT_LIMITS_AND_WHERE_TO_CHECK_CURRENT_FACTS}}
+
+## Overview
+
+- [Documentation index]({{PUBLIC_RAW_CURRENT_DOCUMENTATION_INDEX_URL}}): Current navigation on the default branch.
+- [English README]({{PUBLIC_RAW_ENGLISH_README_URL}}): Project purpose, capabilities, and limits.
+- [Simplified Chinese README]({{PUBLIC_RAW_CHINESE_README_URL}}): Chinese documentation.
+
+## Getting started
+
+- [{{GUIDE_TITLE}}]({{PUBLIC_RAW_GUIDE_URL}}): {{GUIDE_PURPOSE}}.
+- [{{COMPATIBILITY_TITLE}}]({{PUBLIC_RAW_COMPATIBILITY_URL}}): {{COMPATIBILITY_SCOPE}}.
+
+## Architecture and interfaces
+
+- [{{ARCHITECTURE_TITLE}}]({{PUBLIC_RAW_ARCHITECTURE_URL}}): {{ARCHITECTURE_SCOPE}}.
+- [{{API_OR_CLI_TITLE}}]({{PUBLIC_RAW_API_OR_CLI_URL}}): {{INTERFACE_SCOPE}}.
+
+## Verification and safety
+
+- [{{TESTING_TITLE}}]({{PUBLIC_RAW_TESTING_URL}}): {{EVIDENCE_SCOPE_AND_LIMITS}}.
+- [{{SAFETY_TITLE}}]({{PUBLIC_RAW_SAFETY_URL}}): {{SAFETY_SCOPE}}.
+
+## Releases and changes
+
+- [{{RELEASE_DOC_TITLE}}]({{PUBLIC_RAW_PINNED_RELEASE_DOC_URL}}): Documentation for the specified release tag or commit.
+- [{{EVIDENCE_TITLE}}]({{PUBLIC_PINNED_OR_DATED_EVIDENCE_URL}}): Historical verification for the specified version or commit.
+
+## Planning
+
+- [{{ROADMAP_TITLE}}]({{PUBLIC_RAW_ROADMAP_URL}}): Planned work, not current functionality.
+- [{{CHANGELOG_TITLE}}]({{PUBLIC_RAW_CHANGELOG_URL}}): Version-oriented changes.

@@ -192,6 +192,7 @@ The example has no important boundary, so it omits `## 范围与限制 / Scope a
 ## 9. 📖 References
 
 - Handbook sections 4, 6, and 8: [README.md](README.md)
+- [Release notes template](../templates/release-notes.md) for the body layout.
 - Central PR template: [.github/pull_request_template.md](../../.github/pull_request_template.md)
 - Conventional Commits 1.0.0: https://www.conventionalcommits.org/en/v1.0.0/
 - Semantic Versioning 2.0.0: https://semver.org/spec/v2.0.0.html

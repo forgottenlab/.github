@@ -1,6 +1,6 @@
 # 📘 ForgottenLab 工程规范
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+🌐 [English](README.md) · **简体中文**
 
 ForgottenLab 的轻量 Git 与 GitHub 工程实践手册。
 
@@ -14,6 +14,9 @@ ForgottenLab 的轻量 Git 与 GitHub 工程实践手册。
 - [Licensing Standard (English)](docs/standards/LICENSING.md)
 - [版本、标签与 GitHub Release 规范（简体中文）](docs/standards/RELEASE.zh-CN.md)
 - [Tag and GitHub Release Standard (English)](docs/standards/RELEASE.md)
+- [文档设计规范（简体中文）](docs/standards/DOCUMENTATION.zh-CN.md)
+- [Documentation Design Standard (English)](docs/standards/DOCUMENTATION.md)
+- [文档模板与公共组件](docs/templates/README.md)
 - [Contributing / 贡献指南](CONTRIBUTING.md)
 
 ## 🧭 工程理念
