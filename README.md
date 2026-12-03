@@ -1,8 +1,8 @@
-# 📘 ForgottenLab Engineering Standards
+<h1 align="center">📘 ForgottenLab Engineering Standards</h1>
 
-🌐 **English** · [简体中文](README.zh-CN.md)
+<p align="center">A lightweight, bilingual Git and GitHub engineering handbook maintained by ForgottenLab.</p>
 
-A lightweight, bilingual Git and GitHub engineering handbook maintained by ForgottenLab.
+<p align="center">🌐 <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
 These are practical recommendations for personal development, learning, and possible future collaboration—not mandatory organizational procedures.
 

@@ -1,8 +1,8 @@
-# 📘 ForgottenLab 工程规范
+<h1 align="center">📘 ForgottenLab 工程规范</h1>
 
-🌐 [English](README.md) · **简体中文**
+<p align="center">ForgottenLab 的轻量 Git 与 GitHub 工程实践手册。</p>
 
-ForgottenLab 的轻量 Git 与 GitHub 工程实践手册。
+<p align="center">🌐 <a href="README.md">English</a> · <strong>简体中文</strong></p>
 
 这里记录个人开发、学习和未来协作过程中积累的经验。它提供实用的默认约定，而不是复杂的强制管理制度。
 
