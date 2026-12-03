@@ -113,7 +113,7 @@ members for export. Editing a group leaves remote clients unchanged.
 
 公开技术项目中，维护者优先使用简洁、描述性的英文 Issue 标题。项目或上游明确声明标题语言时，遵循其约定。例如，主要面向中文用户的项目可用中文标题。标题直接描述问题或需求，省去 `bug:`、`enhancement:`、`feature:`、`docs:` 或 `[Bug]` 等分类前缀。
 
-标题和正文可以使用不同语言。维护者可以参考项目维护交流语言，用简体中文或英文写正文。中文正文末尾附简短的 `## English Summary`，概括问题、需求、测试结果或核心结论。全文翻译可选。
+标题和正文可以使用不同语言。维护者可以参考项目维护交流语言，用简体中文或英文写正文。中文正文附简短英文摘要，概括问题、需求、测试结果或核心结论，放置方式见下文两种撰写方式。全文翻译可选。
 
 接受外部贡献者用英文或简体中文提交，包括用任一语言撰写标题。外部贡献者的英文摘要可选。语言建议适用于新撰写的内容，既有 Issue 保留原有语言，不设置强制语言校验。
 
@@ -128,6 +128,62 @@ members for export. Editing a group leaves remote clients unchanged.
 - 缺陷证据优先附在原缺陷 Issue。
 - 任务完成后的验证结果可记录在原 Task 或实现该任务的 PR 中。
 - 独立测试、兼容性实验或性能评估可以使用测试与验证表单。无需为每次测试单独开 Issue。
+
+### 使用表单撰写结构化 Issue
+
+普通结构化 Issue 使用对应的 YAML 表单。GitHub 将答案转换为 Markdown 正文，以输入字段的 `label` 生成 H3（`###`）标题。表单 schema 未提供标题级别设置。`type: markdown` 区块在填写时显示说明，提交后不进入正文。[Issue Forms](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms) · [表单 schema](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-githubs-form-schema)
+
+支持 Markdown 的字段内优先使用普通段落、列表和加粗文本。确需子标题时使用 H4（`####`）。字段内避免使用 H1 至 H3。
+
+维护者用中文写正文时，在最后一个实际填写且支持 Markdown 的多行文本字段末尾，用 `**English Summary**` 引出一段简短英文摘要。摘要属于该字段，GitHub 仍可能在其后生成上传附件等字段的章节。
+
+**Task 表单提交后的正文（文本字段）**
+
+```markdown
+### 要做的事 / Work
+
+导出时自动创建缺失的输出目录。
+
+#### 完成条件
+
+- 输出目录不存在时，导出仍能完成。
+
+### 测试或验证结果 / Test or verification results
+
+本地验证时使用一个尚不存在的临时输出目录，文件成功写入。
+
+**English Summary**
+
+Create a missing output directory during export. A local check confirmed that the file was written to a previously absent directory.
+```
+
+### 撰写自由格式 Issue
+
+大型任务、架构设计、阶段性研究及需要完整 Markdown 结构的技术报告，使用空白 Issue 或 `gh issue create --body-file`。选择可用且适用的原生 Issue Type。正文用 H2 写主章节，按需用 H3 写子章节。维护者用中文写正文时，以 `## English Summary` 作为最后一个人工撰写的技术章节，与其他主章节保持同一级别。
+
+**自由格式的架构任务正文**
+
+```markdown
+## 背景与目标
+
+导出目录不存在时，批量任务会在写入前中断。
+
+## 设计与边界
+
+写入前创建缺失的输出目录。
+
+### 错误处理
+
+保留权限不足和目标路径为普通文件时的明确错误。
+
+## 验证计划
+
+- 覆盖目录不存在、目录已存在和无写入权限三种情况。
+
+## English Summary
+
+Create missing output directories before export and preserve explicit failures for unwritable locations or file conflicts. Verify the missing, existing, and unwritable directory cases.
+```
 
 ### Issue 生命周期
 
@@ -155,6 +211,8 @@ Get-Content -LiteralPath .\issue.md -Raw -Encoding utf8
 例如，`issue.md` 可以是一段简短的中文正文，末尾附英文摘要。
 
 ```markdown
+## 问题
+
 导出目录不存在时，导出会失败。预期自动创建目录并完成导出。
 
 ## English Summary

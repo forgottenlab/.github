@@ -17,7 +17,13 @@ Maintainers copy and fill templates using project facts. GitHub separately suppl
 
 ## 🧭 2. README structure
 
-Start with the project display name, a standalone one-sentence description, language navigation when translations exist, and useful badges. Default to left alignment; preserve useful centered headers, product screenshots, and site entry points. Explain the problem, audience, current capabilities, and material limits near the top, not merely slogans, images, or technology names.
+Center the top of a reader-facing public project README on GitHub. Use the project display name as the single H1, followed by a standalone one-sentence description, bilingual navigation when both versions exist, and any essential badges. A project logo is optional. Use simple HTML (`<h1 align="center">` and separate `<p align="center">` blocks) as shown in the [shared components](../templates/COMPONENTS.md).
+
+Keep the body, section headings, tables, lists, and code blocks in native Markdown with default left alignment. This layout applies only to the project README header. CHANGELOG, `llms.txt`, `AGENTS.md`, fixed engineering headings, and machine-parsed files retain their own formats.
+
+For readers or tools that do not support HTML, or when a project has an explicit layout convention, use the [plain Markdown fallback](../templates/COMPONENTS.md#plain-markdown-fallback--普通-markdown-回退). Use a Markdown H1, a plain description, Markdown language links, and linked badge images. Verify the GitHub Outline and existing heading links when changing a header, and check light and dark modes when adding a logo or badges.
+
+Explain the problem, audience, current capabilities, and material limits near the top.
 
 Choose relevant sections: capabilities, minimal example, requirements, installation, configuration, architecture, testing, documentation, roadmap, safety, contribution, and license. Small projects need not include every section. Mature libraries may retain detailed API, migration, and compatibility material. Link to authoritative details rather than duplicate them or remove valuable existing content.
 

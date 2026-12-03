@@ -1,10 +1,12 @@
-# {{PROJECT_DISPLAY_NAME}}
+<h1 align="center">{{PROJECT_DISPLAY_NAME}}</h1>
 
-> {{ONE_SENTENCE_DESCRIPTION_EN}}
+<p align="center">{{ONE_SENTENCE_DESCRIPTION_EN}}</p>
 
-🌐 **English** · [简体中文]({{CHINESE_README_PATH}})
+<p align="center">🌐 <strong>English</strong> · <a href="{{CHINESE_README_PATH}}">简体中文</a></p>
 
-{{VERIFIED_BADGES_FROM_COMPONENTS}}
+<p align="center">
+  {{VERIFIED_BADGE_LINKS_HTML}}
+</p>
 
 ## 🎯 Overview
 

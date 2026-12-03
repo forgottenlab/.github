@@ -1,10 +1,12 @@
-# {{PROJECT_DISPLAY_NAME}}
+<h1 align="center">{{PROJECT_DISPLAY_NAME}}</h1>
 
-> {{一句话项目定位}}
+<p align="center">{{一句话项目定位}}</p>
 
-🌐 [English]({{ENGLISH_README_PATH}}) · **简体中文**
+<p align="center">🌐 <a href="{{ENGLISH_README_PATH}}">English</a> · <strong>简体中文</strong></p>
 
-{{VERIFIED_BADGES_FROM_COMPONENTS}}
+<p align="center">
+  {{VERIFIED_BADGE_LINKS_HTML}}
+</p>
 
 ## 🎯 项目概览
 

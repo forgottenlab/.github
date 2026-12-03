@@ -2,6 +2,75 @@
 
 > Reference snippets, not automatic includes. Copy only applicable components and replace all placeholders with verified values. / 按需复用，不是自动 include；占位符必须按实际事实替换。
 
+## Centered project README header / 居中的项目 README 顶部
+
+These examples assume both READMEs and `LICENSE` are in the repository root. Copy the appropriate block, then start the native Markdown body after a blank line. / 示例假定两版 README 和 `LICENSE` 均在仓库根目录。复制对应语言的区块，空一行后开始写原生 Markdown 正文。
+
+**English `README.md`**
+
+```html
+<h1 align="center">Entity Model Generator (EMG)</h1>
+
+<p align="center">A Java annotation processor that generates standard models and grouped Views from entities.</p>
+
+<p align="center">🌐 <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
+
+<p align="center">
+  <a href="https://github.com/forgottenlab/entity-model-generator/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/forgottenlab/entity-model-generator/ci.yml?branch=main&amp;style=flat-square&amp;label=CI" alt="CI status on main"></a>
+  <a href="https://github.com/forgottenlab/entity-model-generator/releases"><img src="https://img.shields.io/github/v/release/forgottenlab/entity-model-generator?style=flat-square&amp;label=Release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-456e91?style=flat-square&amp;labelColor=555555" alt="Apache 2.0 license"></a>
+</p>
+```
+
+**简体中文 `README.zh-CN.md`**
+
+```html
+<h1 align="center">Entity Model Generator (EMG)</h1>
+
+<p align="center">一个从实体生成标准模型和分组 View 的 Java 注解处理器。</p>
+
+<p align="center">🌐 <a href="README.md">English</a> · <strong>简体中文</strong></p>
+
+<p align="center">
+  <a href="https://github.com/forgottenlab/entity-model-generator/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/forgottenlab/entity-model-generator/ci.yml?branch=main&amp;style=flat-square&amp;label=CI" alt="main 分支的 CI 状态"></a>
+  <a href="https://github.com/forgottenlab/entity-model-generator/releases"><img src="https://img.shields.io/github/v/release/forgottenlab/entity-model-generator?style=flat-square&amp;label=Release" alt="最新发布版本"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-456e91?style=flat-square&amp;labelColor=555555" alt="Apache 2.0 许可证"></a>
+</p>
+```
+
+- Replace `{{PROJECT_DISPLAY_NAME}}` and `{{ONE_SENTENCE_DESCRIPTION_EN}}` or `{{一句话项目定位}}` with the display name and localized description. Escape HTML text where needed, such as `&amp;` for a literal ampersand. / 将项目名和一句话定位占位符替换为实际项目名和对应语言的说明。按需转义 HTML 文本，例如用 `&amp;` 表示 & 符号。
+- Replace `{{CHINESE_README_PATH}}` or `{{ENGLISH_README_PATH}}` with the actual relative path from that file. Omit the navigation paragraph when no translation exists. / 将语言路径占位符替换为从当前文件出发的真实相对路径。暂无译本时可省略导航段。
+- Replace `{{VERIFIED_BADGE_LINKS_HTML}}` with one `<a href="…"><img src="…" alt="…"></a>` per badge. Verify the target, badge URL, and localized alt text. URL-encode path or parameter values as needed, then write query separators as `&amp;` in HTML attributes. Omit the whole badge paragraph if no badge applies. / 每枚徽章使用一个带链接和 alt 的图片元素，核对目标、图片 URL 和对应语言的 alt。先按需对路径或参数值做 URL 编码，再把 HTML 属性中的查询参数分隔符写成 `&amp;`。没有适用徽章时省略整个徽章段。
+- An optional logo can sit in its own centered paragraph with useful alt text. Check its visibility on light and dark backgrounds. Keep the display name as text in the H1. / 可选 Logo 可以单独放在居中段落内并提供有意义的替代文本。检查浅色和深色背景下的可读性，并在 H1 中保留文本项目名。
+
+### Plain Markdown fallback / 普通 Markdown 回退
+
+Use this layout for readers that cannot render HTML or for a project's explicit Markdown layout convention. Replace the centered block as a unit. Use the applicable Markdown badges below and keep real relative links. / 阅读环境不支持 HTML 或项目明确约定使用普通 Markdown 时，整段替换居中顶部。按需使用下文的 Markdown 徽章，并保留真实相对链接。
+
+```markdown
+# Entity Model Generator (EMG)
+
+A Java annotation processor that generates standard models and grouped Views from entities.
+
+🌐 **English** · [简体中文](README.zh-CN.md)
+
+[![CI status on main](https://img.shields.io/github/actions/workflow/status/forgottenlab/entity-model-generator/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/forgottenlab/entity-model-generator/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/forgottenlab/entity-model-generator?style=flat-square&label=Release)](https://github.com/forgottenlab/entity-model-generator/releases)
+[![Apache 2.0 license](https://img.shields.io/badge/License-Apache%202.0-456e91?style=flat-square&labelColor=555555)](LICENSE)
+```
+
+```markdown
+# Entity Model Generator (EMG)
+
+一个从实体生成标准模型和分组 View 的 Java 注解处理器。
+
+🌐 [English](README.md) · **简体中文**
+
+[![main 分支的 CI 状态](https://img.shields.io/github/actions/workflow/status/forgottenlab/entity-model-generator/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/forgottenlab/entity-model-generator/actions/workflows/ci.yml)
+[![最新发布版本](https://img.shields.io/github/v/release/forgottenlab/entity-model-generator?style=flat-square&label=Release)](https://github.com/forgottenlab/entity-model-generator/releases)
+[![Apache 2.0 许可证](https://img.shields.io/badge/License-Apache%202.0-456e91?style=flat-square&labelColor=555555)](LICENSE)
+```
+
 ## 🌐 Language navigation / 语言导航
 
 English `README.md`:

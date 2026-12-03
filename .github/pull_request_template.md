@@ -1,4 +1,9 @@
 <!--
+编辑时可在浏览器打开 PR 规范地址。HTML 注释在渲染正文中隐藏，编辑器也不保证把地址显示为可点击链接。正式正文无需包含这些地址。
+[PR 规范（简体中文）](https://github.com/forgottenlab/.github/blob/main/docs/standards/README.zh-CN.md#6--pull-request)
+[PR standard (English)](https://github.com/forgottenlab/.github/blob/main/docs/standards/README.md#6--pull-requests)
+Open the PR standard URLs in a browser while editing. HTML comments are hidden in the rendered body, and the editor may display the URLs as plain text. They are optional in the submitted body.
+
 维护者使用准确的英文 Conventional Commits 标题，省去 (#N)。正文默认简体中文，全英文也可。
 说明实际改动，区分本地验证与 GitHub CI，写清失败、跳过和未验证事项。无重要边界时删除“范围与限制”。
 中文为主的维护者正文以简短 English Summary 收尾。说明实际行为、重要边界和必要验证，让摘要可独立理解。平台来源页脚可随后保留。

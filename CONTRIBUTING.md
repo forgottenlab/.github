@@ -6,9 +6,9 @@
 
 Low-risk maintainer changes can go directly to `main`. Use a pull request for a substantial change or an external contribution. No independent reviewer is required.
 
-Issue 使用描述性标题，不加 `[Bug]`、`bug:` 这类前缀。按需选用缺陷、功能、任务或测试与验证表单。标签保持很少。
+Issue 使用描述性标题，省去 `[Bug]`、`bug:` 这类前缀。普通 Issue 使用对应的缺陷、功能、任务或测试与验证表单。需要完整 Markdown 层级时，使用空白 Issue 或 `gh issue create --body-file`，并选择适用的原生 Issue Type。标签保持很少。[Issue 规范](docs/standards/README.zh-CN.md#5--issue)
 
-Use a descriptive issue title, without a `[Bug]` or `bug:` prefix. Choose the Bug, Feature, Task, or Test & Validation form when it fits. Keep labels few.
+Use a descriptive issue title and omit prefixes such as `[Bug]` or `bug:`. For ordinary issues, use the appropriate Bug, Feature, Task, or Test & Validation form. When you need a complete Markdown hierarchy, use a blank issue or `gh issue create --body-file` and select the appropriate native Issue Type. Keep labels few. [Issue standard](docs/standards/README.md#5--issues)
 
 提交 Issue 或 PR 前，按问题范围查找已有讨论。若同一问题已有人跟踪，优先补充有新信息的证据。
 
@@ -22,9 +22,9 @@ Attach bug evidence to the original Bug issue. Record task verification in the o
 
 Do not commit secrets, tokens, or local configuration.
 
-Issue 标题与正文可以使用不同语言。公开技术项目的维护者优先使用英文标题，项目可明确自己的约定。维护者的中文 Issue 正文末尾附简短的 **English Summary**。
+Issue 标题与正文可以使用不同语言。公开技术项目的维护者优先使用英文标题，项目可明确自己的约定。维护者用中文写表单正文时，把 `**English Summary**` 和摘要放在最后一个实际填写且支持 Markdown 的多行文本字段末尾。自由格式正文以 `## English Summary` 作为最后一个人工技术章节。
 
-An issue title and body can use different languages. Maintainers of public technical projects should prefer English titles, subject to the project's own policy. End a maintainer-written Chinese issue body with a brief **English Summary**.
+An issue title and body can use different languages. Maintainers of public technical projects should prefer English titles, subject to the project's own policy. In a maintainer's Chinese form submission, put `**English Summary**` and a brief summary at the end of the last Markdown-capable textarea you fill. In a free-form body, use `## English Summary` as the last human-written technical section.
 
 自有公开项目的维护者使用英文 Conventional Commits PR 标题，正文默认简体中文，末尾附可独立理解的英文摘要。允许全英文正文。向其他项目贡献时，遵循目标项目的要求和惯例。
 

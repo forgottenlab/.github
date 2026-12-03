@@ -5,13 +5,15 @@ body:
   - type: markdown
     attributes:
       value: |
-        公开技术项目的维护者优先用简洁、描述性的英文标题。有明确的项目标题语言约定时，以项目约定为准。
-        正文可用简体中文或英文。维护者用中文写正文时，在末尾附简短的 **English Summary**。
-        外部贡献者的标题与正文可用英文或简体中文，英文摘要可选。这里的语言建议不作强制校验。
+        [Issue 规范（简体中文）](https://github.com/forgottenlab/.github/blob/main/docs/standards/README.zh-CN.md#5--issue) · [Issue standard (English)](https://github.com/forgottenlab/.github/blob/main/docs/standards/README.md#5--issues)
 
-        Maintainers of public technical projects should prefer a concise, descriptive English title. Follow any explicit project policy for title language.
-        Use English or Simplified Chinese for the body. End a maintainer-written Chinese body with a brief **English Summary**.
-        External contributors can use English or Simplified Chinese for titles and bodies, with an optional English summary. This guidance adds no language checks.
+        表单字段会生成 H3。字段内优先使用段落、列表和加粗文本，确需子标题时用 H4。需完整 Markdown 结构时，使用空白 Issue 或 `gh issue create --body-file`。
+
+        公开技术项目的维护者优先用简洁、描述性的英文标题，项目明确约定优先。正文可用简体中文或英文。维护者用中文写正文时，在最后一个实际填写且支持 Markdown 的多行文本字段末尾，用 `**English Summary**` 引出简短摘要。外部贡献者的标题和正文可用英文或简体中文，摘要可选。语言建议不作强制校验。
+
+        Form fields generate H3 headings. Prefer paragraphs, lists, and bold text within fields. Use H4 for any needed subheading. Use a blank issue or `gh issue create --body-file` when you need a complete Markdown structure.
+
+        Maintainers of public technical projects should prefer concise, descriptive English titles and follow any explicit project conventions. Use English or Simplified Chinese for the body. For a maintainer's Chinese body, put a brief summary introduced by `**English Summary**` at the end of the last Markdown-capable textarea you fill. External contributors can use either language for titles and bodies, with an optional summary. This guidance adds no language checks.
   - type: textarea
     id: what-happened
     attributes:

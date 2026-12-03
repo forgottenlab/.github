@@ -101,7 +101,7 @@ Maintainers apply this guidance when writing. GitHub does not automatically dete
 
 For maintainer issues in public technical projects, prefer a concise, descriptive English title. Follow any explicit project or upstream title policy. For example, a project primarily serving Chinese-speaking users can use Chinese titles. Describe the problem or request directly and omit category prefixes such as `bug:`, `enhancement:`, `feature:`, `docs:`, or `[Bug]`.
 
-The title and body can use different languages. Maintainers can write the issue body in Simplified Chinese or English, using the project's maintenance language as a guide. End a Chinese body with a brief `## English Summary` of the problem, request, test results, or main conclusion. Full translations are optional.
+The title and body can use different languages. Maintainers can write the issue body in Simplified Chinese or English, using the project's maintenance language as a guide. For a Chinese body, include a brief English summary of the problem, request, test results, or main conclusion. Follow the placement rules for the writing mode below. Full translations are optional.
 
 Accept external contributions in English or Simplified Chinese, including titles in either language. An English summary is optional for external contributors. Apply this guidance to new writing and retain existing issues in their original language. The preference adds no language checks.
 
@@ -116,6 +116,62 @@ This repository includes short Bug, Feature, Task, and Test & Validation forms i
 - Attach bug evidence to the original Bug issue.
 - Record task verification results in the original Task or in the PR that implements it.
 - Use Test & Validation for standalone tests, compatibility experiments, or performance evaluations. A separate issue is optional for each test.
+
+### Structured issues from a form
+
+Use the relevant YAML form for ordinary structured issues. GitHub serializes the answers into a Markdown body and uses the input field's `label` as an H3 (`###`). The form schema exposes no heading-level setting. A `type: markdown` block provides instructions in the form and is excluded from the submitted body. [Issue Forms](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms) · [Form schema](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-githubs-form-schema)
+
+Within a Markdown field, prefer paragraphs, lists, and bold text. Use H4 (`####`) if a subheading is needed. Reserve H1 through H3 for the surrounding structure.
+
+For a maintainer's Chinese body, put a brief paragraph introduced by `**English Summary**` at the end of the last Markdown-capable textarea you fill. The summary belongs to that field. GitHub may place generated sections such as uploads after it.
+
+**Task form submission (text fields)**
+
+```markdown
+### 要做的事 / Work
+
+导出时自动创建缺失的输出目录。
+
+#### 完成条件
+
+- 输出目录不存在时，导出仍能完成。
+
+### 测试或验证结果 / Test or verification results
+
+本地验证时使用一个尚不存在的临时输出目录，文件成功写入。
+
+**English Summary**
+
+Create a missing output directory during export. A local check confirmed that the file was written to a previously absent directory.
+```
+
+### Free-form issues
+
+Use a blank issue or `gh issue create --body-file` for substantial tasks, architecture designs, phased research, or technical reports that need a complete Markdown structure. Select the appropriate available native Issue Type. Write H2 headings for main sections and H3 for subsections as needed. For a maintainer's Chinese body, write `## English Summary` as the last human-written technical section, at the same level as the other main sections.
+
+**Free-form architecture task**
+
+```markdown
+## 背景与目标
+
+导出目录不存在时，批量任务会在写入前中断。
+
+## 设计与边界
+
+写入前创建缺失的输出目录。
+
+### 错误处理
+
+保留权限不足和目标路径为普通文件时的明确错误。
+
+## 验证计划
+
+- 覆盖目录不存在、目录已存在和无写入权限三种情况。
+
+## English Summary
+
+Create missing output directories before export and preserve explicit failures for unwritable locations or file conflicts. Verify the missing, existing, and unwritable directory cases.
+```
 
 ### Issue lifecycle
 
@@ -143,6 +199,8 @@ Get-Content -LiteralPath .\issue.md -Raw -Encoding utf8
 For example, `issue.md` could be a short Chinese body with an English summary.
 
 ```markdown
+## 问题
+
 导出目录不存在时，导出会失败。预期自动创建目录并完成导出。
 
 ## English Summary
