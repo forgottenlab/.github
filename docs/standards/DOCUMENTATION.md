@@ -39,7 +39,9 @@ Keep core facts, important limits, badges, and corresponding heading semantics a
 
 ## 🎨 4. Visual language and badges
 
-Use **classic two-tone Shields.io `flat-square` badges**: a neutral dark-gray label on the left and a coordinated technology-brand or factual-category color on the right. Keep size consistent. Use a real logo when available and appropriate white or contrasting foreground. Typically choose 3–6 essential badges; smaller or documentation-only projects may use fewer or none.
+Use **brand-colored two-tone Shields.io `flat-square` badges** for technology and platform attributes. Put the technology name and its verified logo on the neutral dark-gray left segment. Use the right segment for a meaningful version or attribute on a brand color or a readable shade of that color. When no brand color is established, use the coordinated color in the [component catalog](../templates/COMPONENTS.md). Keep a consistent height and compact spacing.
+
+Start with the target technology’s Simple Icons slug and check that the delivered Shields SVG includes the correct icon. Check the brand’s usage terms as well. If a slug is unavailable, consider official artwork under the applicable conditions. If the match, rendering, or permission remains unclear, keep the badge text and color and omit the logo. Java and OpenJDK have distinct identities, as do Spring, Spring Boot, and Spring AI. Keep CI, tests, releases, licenses, and lifecycle badges in the classic engineering style with status or category colors. Typically choose 3–6 essential badges. Smaller projects may use fewer.
 
 Select technology/platform, real CI, version when useful, and license in that order. Dynamic CI and release links must refer to actual workflows and releases; do not hard-code passing status. Distinguish minimum, tested, and current dependency versions. Do not claim unverified compatibility. Licensing follows the actual LICENSE and grant. Include plain text for technology, requirements, licensing, and state; images are not the sole source. Use meaningful alt text and valid links. Avoid redundant or promotional badges.
 

@@ -18,7 +18,7 @@
 1. Read the applicable project instructions and central standard. Inspect existing README, actual paths, build manifests, LICENSE, workflows, and release records.
 2. Select a template and only relevant components. Replace `{{...}}` placeholders, remove unused optional sections, and fix paths relative to the destination. Never publish project copies with unresolved placeholders.
 3. Preserve useful existing prose, headings/anchors, screenshots, validation and project-specific boundaries. Do not overwrite a complete README with a generic skeleton.
-4. Verify both languages, text facts, badges, links, safety and exact diff before approval. A template is not authorization to change remote content.
+4. Use the badge examples in [Shared components](COMPONENTS.md) to fill the existing README badge placeholder in both languages. Verify brand usage, the actual SVG, version evidence, links, safety, and the exact diff before approval. / 按公共组件填写双语 README 的现有徽章占位符，核实图标使用条件、实际 SVG、版本依据、链接和差异。
 
 The README introduces the project. The documentation index guides readers between files. An optional `llms.txt` points AI readers to authoritative public sources. `AGENTS.md` holds assistant instructions, and `.ai/` holds internal context and history. In the optional index, use different links for current docs, fixed-version docs, and historical evidence. Remove entries without real public sources.
 

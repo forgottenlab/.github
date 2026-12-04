@@ -93,25 +93,29 @@ Existing Chinese-first layout (example / 示例：中文为默认入口):
 
 Use actual relative paths; preserve the current default language. / 使用实际路径；保留已有默认语言。
 
-## 🏷️ Classic two-tone badges / 经典工程双色
+<a name="️-classic-two-tone-badges--经典工程双色"></a>
 
-All examples use `flat-square`. Static label background: `555555`; the right-hand colors below are coordinated reference values, not required official brand colors. / 左侧统一中性灰，右侧为推荐配色，不宣称是品牌官方色值。
+## 🏷️ Two-tone badges / 双色徽章
 
-| Label / 标签 | Right color / 右侧颜色 | Logo slug (optional) |
+### Technology badges / 技术徽章
+
+Use `flat-square` with a `555555` label background for static badges. Put the name and optional verified logo on the left. Put a selected version or property on the right, using the brand color or a darker shade for readable text. / 静态徽章采用 `flat-square`，左侧背景为 `555555`，展示技术名称和已核实的可选图标。右侧展示版本或属性，采用品牌色或保证文字可读的深色变体。
+
+| Technology / 技术 | Right color / 右侧颜色 | Logo or fallback / 图标或回退 |
 |---|---|---|
-| Java | `c58236` | `openjdk` |
-| Spring Boot | `52945a` | `springboot` |
-| Spring AI | `52945a` | omit if unavailable / 无适用图标则省略 |
-| MyBatis-Plus | `456e91` | — |
-| Maven | `a44d5b` | `apachemaven` |
-| Python | `456e91` | `python` |
-| PySide6 / Qt | `52945a` | `qt` |
-| TypeScript | `456e91` | `typescript` |
-| Node.js | `52945a` | `nodedotjs` |
-| PowerShell | `456e91` | verify availability / 核实后使用 |
-| Windows | `456e91` | verify availability / 核实后使用 |
-| License | `456e91` | — |
-| Beta / experimental | `a06a29` | — |
+| Java | `b95413`, coordinated orange / 协调橙 | Text; review Java artwork independently of OpenJDK / 文本，分别核实 Java 与 OpenJDK 图标。[Java branding](https://www.oracle.com/a/ocom/docs/java-licensing-logo-guidelines-1908204.pdf) |
+| Spring Boot | `4b7f2a`, darker Spring green / Spring 品牌绿的深色变体 | Text for this catalog / 本目录用文本。[Spring marks](https://spring.io/trademarks/) |
+| Spring AI | `367035`, coordinated green / 协调绿 | Text; its project mark is distinct / 文本，项目图标独立。[Spring AI](https://spring.io/projects/spring-ai) |
+| MyBatis-Plus | `456e91`, coordinated blue / 协调蓝 | Text / 文本。[MyBatis-Plus](https://baomidou.com/) |
+| Maven | `c71a36`, Simple Icons palette / Simple Icons 色值 | Text in the examples; check ASF artwork conditions separately / 示例用文本，ASF 图标需独立核实。[ASF marks](https://www.apache.org/foundation/marks/faq/) |
+| Python | `3776ab`, Simple Icons palette / Simple Icons 色值 | `python` for the Python device where permitted / 按品牌条件使用。[PSF logos](https://www.python.org/community/logos/) |
+| PySide6 | `367035`, coordinated green / 协调绿 | Text for PySide6; review Qt artwork for a badge actually labeled Qt / PySide6 用文本，Qt 徽章另核实 Qt 图标。[Qt for Python](https://doc.qt.io/qtforpython-6/) |
+| TypeScript | `3178c6`, brand blue / 品牌蓝 | `typescript`, single-color variant where appropriate / 适用时采用单色图标。[TypeScript branding](https://www.typescriptlang.org/branding/) |
+| Node.js | `3e7535`, darker Node.js green / Node.js 品牌绿的深色变体 | Text for project-manifest links; check logo use under the OpenJS terms / 项目配置链接使用文本，另核实 OpenJS 图标条件。[Node.js branding](https://nodejs.org/en/about/branding) |
+| PowerShell | `396ab4`, coordinated blue / 协调蓝 | Text fallback / 文本回退。[PowerShell](https://learn.microsoft.com/powershell/) |
+| Windows | `0067b8`, coordinated blue / 协调蓝 | Text fallback / 文本回退。[Microsoft marks](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) |
+
+Use a logo slug only after checking current Simple Icons metadata, brand conditions, and actual Shields SVG output. If a slug is missing, check the official artwork and its permitted use. Use text with the selected color if the artwork, rendering, or permission cannot be verified. / 同时核实 Simple Icons 来源及品牌条件，并检查 Shields 实际返回的 SVG。没有合适 slug 时查阅官方图稿及使用条件；无法确认时使用有配色的文字徽章。[Shields logos](https://shields.io/docs/logos) · [Simple Icons](https://github.com/simple-icons/simple-icons)
 
 Static syntax / 静态格式 (URL-encode text; double literal hyphens as required by Shields):
 
@@ -119,20 +123,26 @@ Static syntax / 静态格式 (URL-encode text; double literal hyphens as require
 [![{{LABEL}} {{VALUE}}](https://img.shields.io/badge/{{ENCODED_LABEL}}-{{ENCODED_VALUE}}-{{COLOR}}?style=flat-square&labelColor=555555&logo={{LOGO}}&logoColor=white)]({{VERIFIED_TARGET_URL}})
 ```
 
-Remove `logo` and `logoColor` when unavailable. Example snippets below are illustrative values, not a support statement for any project. / 以下版本仅供展示格式，不代表项目兼容性。
+Remove both `logo` and `logoColor` for text-only badges. Encode values in the URL and use `&amp;` in HTML attributes. Label the version according to its evidence, such as a compilation target, current build dependency, or CI matrix. / 文本徽章省略两个 Logo 参数。HTML 属性中的查询分隔符写成 `&amp;`。版本标签应说明依据，例如编译目标、当前构建依赖或 CI 矩阵。以下数值用于展示格式。
 
 ```markdown
-[![Java 17](https://img.shields.io/badge/Java-17-c58236?style=flat-square&labelColor=555555&logo=openjdk&logoColor=white)](https://openjdk.org/)
-[![Spring Boot 3.5.5](https://img.shields.io/badge/Spring%20Boot-3.5.5-52945a?style=flat-square&labelColor=555555&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
-[![MyBatis-Plus 3.5.14](https://img.shields.io/badge/MyBatis--Plus-3.5.14-456e91?style=flat-square&labelColor=555555)](https://baomidou.com/)
-[![License Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-456e91?style=flat-square&labelColor=555555)](LICENSE)
+[![Java 17 compile target](https://img.shields.io/badge/Java-17%20target-b95413?style=flat-square&labelColor=555555)](pom.xml)
+[![Python CI 3.12 and 3.13](https://img.shields.io/badge/Python%20CI-3.12%20%7C%203.13-3776ab?style=flat-square&labelColor=555555&logo=python&logoColor=white)](.github/workflows/ci.yml)
 ```
 
-Real status / 真实状态（verify repository, workflow filename, branch and link first）:
+```html
+<a href="pom.xml"><img src="https://img.shields.io/badge/Java-17%20target-b95413?style=flat-square&amp;labelColor=555555" alt="Java 17 compile target"></a>
+<a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/Python%20CI-3.12%20%7C%203.13-3776ab?style=flat-square&amp;labelColor=555555&amp;logo=python&amp;logoColor=white" alt="Python CI 3.12 and 3.13"></a>
+```
+
+### Engineering badges / 工程徽章
+
+Use classic two-tone status or category colors for CI, tests, releases, licenses, and lifecycle. Use the verified workflow and Release endpoints for dynamic badges. The sample license color is `456e91` and the lifecycle reference color is `a06a29`. / CI、测试、发布、许可证及生命周期保持经典工程双色。动态徽章使用核实过的工作流及发布接口。许可证参考色为 `456e91`，生命周期参考色为 `a06a29`。
 
 ```markdown
 [![CI status](https://img.shields.io/github/actions/workflow/status/{{OWNER}}/{{REPO}}/{{WORKFLOW}}?branch={{BRANCH}}&style=flat-square&label=CI)](https://github.com/{{OWNER}}/{{REPO}}/actions/workflows/{{WORKFLOW}})
 [![Latest release](https://img.shields.io/github/v/release/{{OWNER}}/{{REPO}}?style=flat-square&label=Release)](https://github.com/{{OWNER}}/{{REPO}}/releases)
+[![License Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-456e91?style=flat-square&labelColor=555555)](LICENSE)
 ```
 
 Use a release badge only if its selection (stable/prerelease, filtering and sorting) matches the intended published version; verify before publishing. Do not hard-code passing, downloads, or license claims. / 发布徽章需核对稳定版/预发布与筛选语义；不得静态伪造成功状态。
