@@ -77,11 +77,13 @@ Review metadata per owned public repository and propose changes. Remote writes r
 
 ## 🧩 8. CSS-like reuse without duplicated authority
 
+Use the [documentation reuse decision](DOCUMENTATION-REUSE.md) when adapting an existing repository. It records the component revision, project exceptions, review and rollback procedure, and the authoritative sources for deeper documentation.
+
 The central standard defines rules, [Shared components](../templates/COMPONENTS.md) owns reusable symbols and badge snippets, and the [template catalog](../templates/README.md) owns document skeletons. Individual repositories own project facts. Ordinary GitHub Markdown has no general shared CSS, cross-repository include, or runtime variable-substitution mechanism. Materialize templates with verified values; central edits do not update every README automatically.
 
-Initially let maintainers or agents read templates on demand, with no added dependencies, auto-deployment, scheduled rewrites, or global hooks. Preserve actual paths, authoritative records, and worktrees. If measured maintenance costs justify it, evaluate versioned shared components, an optional generator, and local fact mappings. Read existing pom.xml, pyproject.toml, package.json, workflows, license, and release metadata before introducing another version manifest. A generator should support previews, diff checks, idempotence, scoped updates, and handwritten-content protection; never auto-push.
+Read templates on demand at the chosen revision. Obtain facts directly from pom.xml, pyproject.toml, package.json, workflows, licenses and publication records. Reconsider generation when repeated maintenance costs justify the dependency. A candidate must support preview, scoped updates, idempotence and protection of handwritten content.
 
-Later, define separate roadmap, progress-log, and current-state responsibilities before adding templates as needed. Roadmaps are plans, progress logs are history, CHANGELOG is version-oriented, and README is the current entry point. Link rather than copy. Preserve task records and do not turn private history into a public log. This phase creates or rewrites none of those project files.
+Roadmaps describe plans, progress logs record dated events, CHANGELOG records versioned changes, and README is the current entry point. Link each reader to the maintained source. Keep internal handoffs private.
 
 ## ✅ 9. Review and rollout
 

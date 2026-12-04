@@ -139,6 +139,24 @@ Use a release badge only if its selection (stable/prerelease, filtering and sort
 
 See Shields.io for [static badges](https://shields.io/badges/static-badge), [workflow status](https://shields.io/badges/git-hub-actions-workflow-status), and [GitHub releases](https://shields.io/badges/git-hub-release). / 徽章语法见 Shields.io。
 
+## Selecting components / 组件选择
+
+Use the catalog revision and the project's own display name, translated description and real relative paths for the README header. A repository may omit an inapplicable badge. A CI badge follows the workflow, a Release badge follows published releases, a license badge follows the actual grant, and technology badges link to the relevant manifest or compatibility evidence. / 顶部复用排版，定位、翻译、路径与徽章事实由项目维护。版本与验证结论须链接到对应记录。
+
+### Alerts and diagrams / 提示与图表
+
+| GitHub syntax | Use / 适用语义 | Project-owned example / 内容归属示例 |
+| --- | --- | --- |
+| `> [!NOTE]` | Context needed to read the section / 阅读前提 | Development coordinates and where to verify publication / 开发坐标及发布查询入口 |
+| `> [!TIP]` | An optional easier path / 可选捷径 | A maintained quickstart / 已维护的快速开始 |
+| `> [!IMPORTANT]` | Essential condition / 关键边界 | Which integration layer the project owns / 项目负责的集成层 |
+| `> [!WARNING]` | Risk requiring action / 需要防范的风险 | A documented unsafe configuration / 项目已记录的配置风险 |
+| `> [!CAUTION]` | Potentially destructive consequence / 潜在破坏性后果 | An irreversible operation described in the safety guide / 安全指南中的不可逆操作 |
+
+Put each message on subsequent quoted lines. Use alerts sparingly and keep their words in the owning project's language files. The central source defines the meaning of each alert. Link time-sensitive claims to a dated result, manifest or Release. A short relative link to the documentation index is often sufficient. / 提示正文使用连续引用行，按需选用。在项目内维护技术边界与动态事实；导航优先使用真实相对链接。
+
+Use a fenced `mermaid` diagram for a supported flow when it explains a relationship better than text. Keep a short textual description for readers without that renderer. Use `<details><summary>…</summary>…</details>` for optional detail and leave essential limits visible. / 流程图应有简短文字说明；可折叠补充信息，重要限制直接可见。[Alerts](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts) · [Diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) · [Collapsed sections](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-collapsed-sections)
+
 ## 🧭 Semantic headings / 语义标题
 
 | Emoji | English | 简体中文 |
