@@ -47,7 +47,7 @@ GitHub 上面向读者的公开项目 README 默认将顶部居中。项目显�
 
 主要面向读者的章节可使用一个语义 Emoji，例如 README、Release、指南、架构、测试说明和未来 Roadmap。公共符号及配色片段以[公共组件](../templates/COMPONENTS.md)为参考。低层级标题、正文保持克制；同一文档的对应语言用相同符号。修改标题前检查 TOC、已有锚点和跨文件链接。
 
-Issue/PR 固定标题、`English Summary`、Commit、Tag、LICENSE、机器读取的配置、CHANGELOG 版本及类别标题不因本规范添加 Emoji。Release 页面标题沿用发布规范，正文的 H1 与主要章节可以有符号。GitHub Alerts 只用于真正有意义的风险、提示和限制。
+Issue/PR 固定标题、`English Summary`、Commit、Tag、LICENSE、机器读取的配置、CHANGELOG 版本及类别标题不因本规范添加 Emoji。Release 页面标题沿用发布规范；正文不要重复页面标题的 H1，主要章节可以使用符号。GitHub Alerts 只用于真正有意义的风险、提示和限制。
 
 ## 📚 5. 文档导航与事实来源
 

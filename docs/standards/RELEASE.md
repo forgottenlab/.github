@@ -60,7 +60,7 @@ A release-preparation change only moves existing Unreleased entries into the ver
 
 ## 5. 📌 Tag names and types
 
-- The name is `vMAJOR.MINOR.PATCH`. A pre-release adds a suffix, such as `v0.2.0-beta.1`.
+- The name is `vMAJOR.MINOR.PATCH`, with no emoji. A pre-release adds a suffix, such as `v0.2.0-beta.1`.
 - Prefer an **annotated tag** from here on:
 
   ```bash
@@ -68,7 +68,7 @@ A release-preparation change only moves existing Unreleased entries into the ver
   git push origin v1.0.0
   ```
 
-  The tag message is `project display name vversion`. The commands show how to create a new tag. They are not a request to rewrite a tag that is already pushed.
+  The tag message is `project display name vversion`, with no emoji. The commands show how to create a new tag. They are not a request to rewrite a tag that is already pushed.
 - Typing a new tag name into the GitHub Release form often creates a lightweight tag. For an annotated tag, create it with `git tag -a`, push it, and publish the Release from that existing tag.
 - RouteQuay `v0.1.0`, PathPilot `v0.2.2`, and entity-model-generator `v1.2.1` and `v1.2.2` are annotated tags. Lightweight tags that are already published stay as they are, including playbook `v1.0.0` and LaunchFlow `v0.2.0-beta.1`.
 
@@ -76,19 +76,27 @@ A release-preparation change only moves existing Unreleased entries into the ver
 
 ### Title
 
-Use `project display name vversion`, with the same version as the tag. Examples:
+Use `project display name vversion`, with the same version as the tag, and no emoji by default. As a format example, the Git tag is `v0.2.0`, the annotated tag message is `RouteQuay v0.2.0`, and the GitHub Release title is `RouteQuay v0.2.0`. Other examples:
 
 - `Codex AGENTS Playbook v1.0.0`
 - `RouteQuay v0.1.0`
 - `LaunchFlow v0.2.0-beta.1`
 
-A later version may add a short note after the version, for example `PathPilot v0.2.2 — Safer installer suggestions and isolated state`. A new Release should make the project name and version obvious, rather than using a title that is only `v1.2.2 - …`. Titles already published stay as they are.
+A later version may add a short note after the version, for example `PathPilot v0.2.2 — Safer installer suggestions and isolated state`. A new Release should make the project name and version obvious, rather than using a title that is only `v1.2.2 - …`. Already published titles follow the Historical Releases rule below.
 
 ### Body language
 
 Maintainer-written Release notes start in Simplified Chinese. The last human-written technical section is `## English Summary`. The summary should stand on its own: what this version is, the limits that matter, and any install or verification note a reader needs.
 
-An entirely English body can omit the English summary. Do not write a new Release with English first and `## 中文说明` at the end, and do not label the English portion `#### English`. Published notes stay as they are.
+An entirely English body can omit the English summary. Do not write a new Release with English first and `## 中文说明` at the end, and do not label the English portion `#### English`. Already published notes follow the Historical Releases rule below.
+
+### Body headings
+
+The GitHub Release page already has its own title, so the body must not repeat the project name and version as an H1. Start the body with the version positioning and introduction.
+
+Use H2 for main sections. Existing semantic emoji are allowed on those headings. Use H3 for subsections. Keep `## English Summary` in that fixed form, with no emoji.
+
+These body-heading rules do not change the heading conventions of README files, standalone technical documents, or CHANGELOG files.
 
 ### What the body covers
 
@@ -109,6 +117,10 @@ Write for users. Do not paste the CHANGELOG or the Git log. A body usually inclu
 | Checksums | Not needed when there are no assets | Provide `SHA256.txt` or an equivalent list |
 | Pre-release checkbox | Only when that version is itself a beta or rc | Required for a pre-release |
 | Body length | May be very short | State the platform, scope, known limits, and install steps |
+
+### Historical Releases
+
+Do not batch-edit historical Releases by default. A typography-only correction to an already published Release requires separate authorization. That correction must not change version facts, the tag, or release assets.
 
 ## 7. 🤝 The pull request that prepares a release
 
@@ -132,8 +144,6 @@ A follow-up that is still the same logical change can stay on the same branch. O
 Title: `Codex AGENTS Playbook v1.0.0`
 
 ```markdown
-# Codex AGENTS Playbook v1.0.0
-
 首个公开版本。提供 Codex 三档规则、ChatGPT 配套指令、Grok Build Strict 安装，以及 Grok Bot `playbook-strict` 技能导出。公开模板保留占位符，私人路径在安装时填写。
 
 需要 Git 和 PowerShell 7.2 或更高版本。安装步骤见 [README.zh-CN.md](https://github.com/forgottenlab/codex-agents-playbook/blob/main/README.zh-CN.md)。
@@ -158,8 +168,6 @@ List the `Added`, `Changed`, and other entries that moved out of Unreleased unde
 Title: `示例项目 v1.0.1`
 
 ```markdown
-# 示例项目 v1.0.1
-
 这是 `v1.0.0` 之后的修复版本，主要修正安装说明中的一处路径描述，并补上遗漏的检查说明。安装方式与上一个版本相同。
 
 ## English Summary

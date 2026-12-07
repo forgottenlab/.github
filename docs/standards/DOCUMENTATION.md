@@ -47,7 +47,7 @@ Select technology/platform, real CI, version when useful, and license in that or
 
 Reader-facing main headings may use one semantic emoji in READMEs, releases, guides, architecture, testing, and future roadmaps. Use [Shared components](../templates/COMPONENTS.md) for the reference vocabulary and palette. Keep lower-level headings and prose restrained. Corresponding translations use the same emoji. Check TOCs, anchors, and cross-document links before renaming headings.
 
-Do not decorate fixed issue/PR headings, `English Summary`, commits, tags, LICENSE, machine-read configuration, or CHANGELOG version/category headings. Keep the Release page title under the release standard; a body H1 and major sections may use emoji. GitHub Alerts are for meaningful risks, notes, and limitations.
+Do not decorate fixed issue/PR headings, `English Summary`, commits, tags, LICENSE, machine-read configuration, or CHANGELOG version/category headings. Keep the Release page title under the release standard. The Release body must not repeat that title as an H1; major body sections may use emoji. GitHub Alerts are for meaningful risks, notes, and limitations.
 
 ## 📚 5. Navigation and sources of truth
 

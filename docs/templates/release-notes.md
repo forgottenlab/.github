@@ -1,10 +1,10 @@
 <!--
-页面标题使用 {{PROJECT_DISPLAY_NAME}} {{VERSION_TAG}}，版本须与实际标签匹配。正文 H1 可用 Emoji。
+页面标题使用 {{PROJECT_DISPLAY_NAME}} {{VERSION_TAG}}，默认不添加 Emoji；版本须与实际标签匹配。
+正文不要重复页面标题，不要再写项目名及版本的 H1，直接从版本定位及简介开始。
+主要章节使用 H2，可使用现有语义 Emoji；子章节使用 H3。## English Summary 保持固定格式，不添加 Emoji。
 按正式 RELEASE 规范填写。只列真实资产及验证，先行版本说明其状态。删除未使用的章节和占位符。
 中文正文的 English Summary 是最后一个人工技术章节。已有资产时，英文摘要注明文件名及平台。全英文正文删除摘要段。复制使用时移除此注释。
 -->
-
-# 🚀 {{PROJECT_DISPLAY_NAME}} {{VERSION_TAG}}
 
 {{版本定位、已完成的用户可见变化及实际成熟度}}
 

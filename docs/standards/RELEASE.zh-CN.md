@@ -60,7 +60,7 @@
 
 ## 5. 📌 标签命名与类型
 
-- 名称是 `vMAJOR.MINOR.PATCH`。先行版本加后缀，例如 `v0.2.0-beta.1`。
+- 名称是 `vMAJOR.MINOR.PATCH`，不添加 Emoji。先行版本加后缀，例如 `v0.2.0-beta.1`。
 - 此后优先创建**附注标签（annotated tag）**：
 
   ```bash
@@ -68,7 +68,7 @@
   git push origin v1.0.0
   ```
 
-  标签说明使用 `项目显示名 v版本`。上面是今后新建标签的写法，不是要求改写已经推送的标签。
+  标签说明使用 `项目显示名 v版本`，不添加 Emoji。上面是今后新建标签的写法，不是要求改写已经推送的标签。
 - 在 GitHub Release 页面直接填写一个新标签名，常常会得到轻量标签（lightweight tag）。希望得到附注标签时，先用 `git tag -a` 创建并推送，再基于这个已有标签发布。
 - RouteQuay `v0.1.0`、PathPilot `v0.2.2`、entity-model-generator `v1.2.1` 和 `v1.2.2` 是附注标签。已经发布的轻量标签保持原样，例如 playbook `v1.0.0` 和 LaunchFlow `v0.2.0-beta.1`。
 
@@ -76,19 +76,27 @@
 
 ### 标题
 
-使用 `项目显示名 v版本`，与标签上的版本一致。例如：
+使用 `项目显示名 v版本`，与标签上的版本一致，默认不添加 Emoji。格式示例：Git 标签为 `v0.2.0`，附注标签说明为 `RouteQuay v0.2.0`，GitHub Release 标题为 `RouteQuay v0.2.0`。其他例子：
 
 - `Codex AGENTS Playbook v1.0.0`
 - `RouteQuay v0.1.0`
 - `LaunchFlow v0.2.0-beta.1`
 
-后续版本如果需要一句提示，可以在版本号后加短破折号说明，例如 `PathPilot v0.2.2 — Safer installer suggestions and isolated state`。新发布先把项目名和版本写清楚，不把标题写成只有 `v1.2.2 - …`。已经发出的标题保持原样。
+后续版本如果需要一句提示，可以在版本号后加短破折号说明，例如 `PathPilot v0.2.2 — Safer installer suggestions and isolated state`。新发布先把项目名和版本写清楚，不把标题写成只有 `v1.2.2 - …`。已经发出的标题按下方「历史 Release」规则处理。
 
 ### 正文语言
 
 维护者撰写的 Release 正文默认简体中文在前。最后一个人工撰写的技术章节是 `## English Summary`。摘要应能脱离中文正文单独理解，说明这个版本是什么、重要边界，以及必要的安装或验证信息。
 
-全英文正文可以删除英文摘要段。新的 Release 不再使用「英文在前、文末 `## 中文说明`」，也不把英文小节写成 `#### English`。已经发布的正文保持原样。
+全英文正文可以删除英文摘要段。新的 Release 不再使用「英文在前、文末 `## 中文说明`」，也不把英文小节写成 `#### English`。已经发布的正文按下方「历史 Release」规则处理。
+
+### 正文标题层级
+
+GitHub Release 页面已经有独立标题，因此正文不要再重复项目名称及版本的 H1。正文直接从版本定位及简介开始。
+
+主要章节使用 H2，可以使用现有语义 Emoji。子章节使用 H3。`## English Summary` 保持固定格式，不添加 Emoji。
+
+上述正文标题层级要求不影响 README、独立技术文档和 CHANGELOG 的标题规范。
 
 ### 正文写什么
 
@@ -109,6 +117,10 @@
 | 校验和 | 无资产则不必 | 建议同时提供 `SHA256.txt` 或等价清单 |
 | 预发布标记 | 仅在该版本本身是 beta 或 rc 时勾选 | 先行版本必须勾选 |
 | 正文长度 | 可以很短 | 写清平台、范围、已知限制和安装步骤 |
+
+### 历史 Release
+
+历史 Release 默认不批量修改。对已发布 Release 做纯排版修正须单独授权，且不得改变版本事实、Tag 或发布资产。
 
 ## 7. 🤝 发版准备的 Pull Request
 
@@ -132,8 +144,6 @@
 标题：`Codex AGENTS Playbook v1.0.0`
 
 ```markdown
-# Codex AGENTS Playbook v1.0.0
-
 首个公开版本。提供 Codex 三档规则、ChatGPT 配套指令、Grok Build Strict 安装，以及 Grok Bot `playbook-strict` 技能导出。公开模板保留占位符，私人路径在安装时填写。
 
 需要 Git 和 PowerShell 7.2 或更高版本。安装步骤见 [README.zh-CN.md](https://github.com/forgottenlab/codex-agents-playbook/blob/main/README.zh-CN.md)。
@@ -158,8 +168,6 @@ First public release. It packages Codex profile installers, the ChatGPT companio
 标题：`示例项目 v1.0.1`
 
 ```markdown
-# 示例项目 v1.0.1
-
 这是 `v1.0.0` 之后的修复版本，主要修正安装说明中的一处路径描述，并补上遗漏的检查说明。安装方式与上一个版本相同。
 
 ## English Summary
