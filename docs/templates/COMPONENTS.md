@@ -71,6 +71,86 @@ A Java annotation processor that generates standard models and grouped Views fro
 [![Apache 2.0 许可证](https://img.shields.io/badge/License-Apache%202.0-456e91?style=flat-square&labelColor=555555)](LICENSE)
 ```
 
+## Document navigation / 文档导航
+
+### README quick links / README 横向快捷导航
+
+Use an optional block after language navigation and badges and before the README body when readers need several frequent entry points. Pick useful tasks and keep their order consistent across languages. In a plain Markdown header, use the Markdown variant in the same position. / 有多个高频入口时，按需在语言导航及徽章之后、README 正文之前加入此区块。选择对读者有用的任务，两种语言的入口顺序保持对应。采用普通 Markdown 顶部时，在相同位置使用 Markdown 版本。
+
+**English**
+
+```html
+<p align="center">
+  <a href="{{INSTALL_TARGET_EN}}">Install</a> ·
+  <a href="{{QUICK_START_TARGET_EN}}">Quick start</a> ·
+  <a href="{{DOCS_TARGET_EN}}">Documentation</a>
+</p>
+```
+
+**简体中文**
+
+```html
+<p align="center">
+  <a href="{{INSTALL_TARGET_ZH}}">安装</a> ·
+  <a href="{{QUICK_START_TARGET_ZH}}">快速开始</a> ·
+  <a href="{{DOCS_TARGET_ZH}}">文档</a>
+</p>
+```
+
+**Plain Markdown fallback / 普通 Markdown 回退**
+
+```markdown
+[Install]({{INSTALL_TARGET_EN}}) · [Quick start]({{QUICK_START_TARGET_EN}}) · [Documentation]({{DOCS_TARGET_EN}})
+```
+
+```markdown
+[安装]({{INSTALL_TARGET_ZH}}) · [快速开始]({{QUICK_START_TARGET_ZH}}) · [文档]({{DOCS_TARGET_ZH}})
+```
+
+Replace each `{{…_TARGET_EN}}` or `{{…_TARGET_ZH}}` with the verified destination for that language. Use real relative paths or fragments for internal links and explicit HTTPS URLs for external links. Check the final links from each README and label any single-language detail with its target language. / 将每个 `{{…_TARGET_EN}}` 或 `{{…_TARGET_ZH}}` 替换为对应语言的真实目标。内部链接使用实际相对路径或锚点，外部链接使用明确的 HTTPS 地址。分别从两版 README 核对最终链接，单语详细资料标明目标语言。
+
+### Explicit table of contents / 显式目录
+
+When readers need to jump between sections, place a bold label and a left-aligned list after the short introduction. Copy only the TOC into an existing document and update its labels and fragments to match the actual rendered H2s and any selected H3s. The headings below illustrate the targets. Verify that each fragment points to the intended heading in its own language. / 需要跨章节跳转时，在简短介绍后放置加粗标签和左对齐列表。复用时只将目录复制到已有文档，链接文字及锚点按实际渲染的 H2 和按需选取的 H3 调整。下方标题用于展示链接目标。分别核对各语言目录的锚点是否指向预期章节。
+
+**English**
+
+```markdown
+{{INTRODUCTION_EN}}
+
+**Table of contents**
+
+- [Requirements](#requirements)
+- [Configuration](#configuration)
+  - [Configuration file](#configuration-file)
+
+## Requirements
+
+## Configuration
+
+### Configuration file
+```
+
+**简体中文**
+
+```markdown
+{{INTRODUCTION_ZH}}
+
+**目录**
+
+- [环境要求](#环境要求)
+- [配置](#配置)
+  - [配置文件](#配置文件)
+
+## 环境要求
+
+## 配置
+
+### 配置文件
+```
+
+The `{{INTRODUCTION_EN}}` and `{{INTRODUCTION_ZH}}` placeholders indicate where the document’s own short introduction goes. If the README also uses quick links, avoid duplicating their destinations in the TOC. / `{{INTRODUCTION_EN}}` 和 `{{INTRODUCTION_ZH}}` 表示文档自身的简短介绍所在位置。README 同时使用快捷导航时，目录避免重复列出相同链接。
+
 ## 🌐 Language navigation / 语言导航
 
 English `README.md`:

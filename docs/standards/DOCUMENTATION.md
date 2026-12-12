@@ -21,7 +21,9 @@ Center the top of a reader-facing public project README on GitHub. Use the proje
 
 Keep the body, section headings, tables, lists, and code blocks in native Markdown with default left alignment. This layout applies only to the project README header. CHANGELOG, `llms.txt`, `AGENTS.md`, fixed engineering headings, and machine-parsed files retain their own formats.
 
-For readers or tools that do not support HTML, or when a project has an explicit layout convention, use the [plain Markdown fallback](../templates/COMPONENTS.md#plain-markdown-fallback--普通-markdown-回退). Use a Markdown H1, a plain description, Markdown language links, and linked badge images. Verify the GitHub Outline and existing heading links when changing a header, and check light and dark modes when adding a logo or badges.
+When the README has several frequently used entry points, consider a separate `<p align="center">` block for quick links after language navigation and badges, before the body. Use plain text links separated by `·`, typically 3–6, and prioritize tasks such as installation, quick start, downloads, usage, configuration, and finding docs. Omit a separate navigation heading, badge-style buttons, and table layouts. List only high-value entries and keep important risk notices visible in the body. Match link purposes and order across both languages. See the [navigation components](../templates/COMPONENTS.md#document-navigation--文档导航).
+
+For readers or tools that do not support HTML, or when a project has an explicit layout convention, use the [plain Markdown fallback](../templates/COMPONENTS.md#plain-markdown-fallback--普通-markdown-回退). Use a Markdown H1, a plain description, Markdown language links, and linked badge images. If using quick links, put plain inline Markdown links separated by `·` in the same position. Verify the native GitHub Outline and existing heading links when changing a header, and check light and dark modes when adding a logo or badges.
 
 Explain the problem, audience, current capabilities, and material limits near the top.
 
@@ -51,7 +53,23 @@ Do not decorate fixed issue/PR headings, `English Summary`, commits, tags, LICEN
 
 ## 📚 5. Navigation and sources of truth
 
-Reuse an existing README documentation section first. For many documents, use `docs/README.md` and a Chinese counterpart when useful; link from the README instead of duplicating a long directory. Organize navigation by reader tasks, with self-contained link names and descriptions. Use relative repository links and explicit HTTPS external URLs.
+Start with a clear Markdown heading hierarchy and the native GitHub Outline. Choose or combine navigation patterns based on each document’s purpose, reader lookup needs, and maintenance cost. Documents in the same repository can use different patterns.
+
+| Flexible guideline | Navigation to consider |
+| --- | --- |
+| Up to roughly 100 lines and at most 5 main sections | Native GitHub Outline |
+| About 100–250 lines, or several frequently used entry points | README quick links |
+| Around 250 lines or more, or more than 8 main sections | Explicit TOC |
+| About 5–10 or more independently maintained public documents | Multi-document index |
+| Extensive guides, API and versioned material, and complex search needs | Standalone documentation site |
+
+These conditions can overlap. Treat the figures as guidance and keep them out of mandatory thresholds, maturity levels, automatic document splitting, and CI checks.
+
+- **Explicit TOC.** Use for long research reports, guides, and reference docs that readers frequently navigate across sections. Put it after a short introduction and before the main content in most cases. Use the plain bold label `**Table of contents**` or `**目录**` and omit an H2 label. Keep it left-aligned and use an unordered Markdown list of main H2 sections by default, with H3 entries where useful. Use numbering when steps follow a clear sequence. Keep it expanded by default and consider collapsing it only if the TOC itself takes up too much space. Quick links and a TOC can coexist. Avoid listing the same links in both. See the [navigation components](../templates/COMPONENTS.md#document-navigation--文档导航).
+- **Multi-document index.** Reuse existing README documentation navigation and indexes first. If the README cannot clearly organize multiple standalone documents, link from it to `docs/README.md` or an existing equivalent and provide a translation when useful. Group links by reader task, using clear link names and brief descriptions of their purpose. Avoid mirroring the directory tree or copying full authoritative content.
+- **Standalone documentation site.** Consider one when repository Markdown cannot meet complex categorization, versioning, and search needs and the project can maintain a site. Keep the essential project introduction and usage entry points in the repository README.
+
+Build each language’s TOC from its actual sections. Anchor strings may differ. Label the target language for links to single-language detail and follow the translation guidance in section 3. Use real relative paths for internal links and explicit HTTPS URLs for external links. When changing headings, paths, or the order of repeated headings, check existing TOCs, anchors, cross-file links, and known external references. Keep compatibility anchors when needed and verify their uniqueness and rendering. Preserve the default language, existing filenames, and fixed machine-parsed structures when aligning visual presentation.
 
 - README owns the introduction and usage entry point. Build manifests, code, usage and compatibility documents own actual requirements, dependencies, and interfaces.
 - Testing docs or existing public reports own test commands and evidence. Record environment, version/commit, result, and scope; mark unverified items.
