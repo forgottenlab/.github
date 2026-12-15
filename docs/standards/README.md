@@ -315,6 +315,34 @@ Start with one useful job. Add more only for a real need.
 
 Keep raw CI logs and large build outputs in Actions artifacts or an appropriate report location. In the issue, summarize the outcome and link to the evidence. Remove secrets, tokens, private data, and sensitive internal configuration before uploading public attachments. Issue forms accept specific file formats and allow up to 10 MB per image and 25 MB per accepted document, text file, or archive. See [GitHub's issue form upload limits](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-githubs-form-schema#supported-file-types-and-size-limits).
 
+### Test evidence and Job Summary
+
+When one job runs tests in several stages that share a report directory, preserve each stage's reports before a later stage overwrites them. Keep the reports of failed stages as well. A green job conclusion shows that the commands passed in that run. It does not by itself show that the preserved evidence is complete. Judge evidence completeness against the reports the run was expected to produce.
+
+By default, keep evidence collection separate from the test gate. The original test or check steps decide the job conclusion. Preserve that result even when evidence handling fails: a report copy, summary, or upload failure must not hide, replace, or rewrite the original test result. Do not add a hard gate for evidence completeness unless the project has an explicit acceptance requirement. A project may still add such a gate when its own acceptance needs call for one.
+
+Use the Job Summary for a short, readable view of what the run actually covered: each stage's outcome, available counts, failed tests, skipped test cases, stages that were skipped or not run, and missing reports. Keep raw reports and large logs in Actions artifacts. When someone needs to reproduce the conclusion, link to the run and its artifacts from the issue or pull request. The Job Summary describes the preserved evidence. It does not by itself show that a release is ready or that compatibility is complete.
+
+#### Job Summary example
+
+This example is illustrative and works across test tools. It is not a required template, and its numbers are not results from an actual run.
+
+```markdown
+## CI evidence (example only)
+
+These rows and numbers are illustrative, not results from an actual run.
+Check completeness against the reports this run was expected to produce.
+
+| Stage | Stage outcome | Evidence | Passed | Failed | Skipped test cases |
+| --- | --- | --- | ---: | ---: | ---: |
+| unit | success | present | 35 | 0 | 0 |
+| integration | failure | present | 20 | 1 | 2 |
+| platform | skipped | not expected | N/A | N/A | N/A |
+| packaging | not run | missing | N/A | N/A | N/A |
+```
+
+A skipped stage did not run, so it has no test counts. A skipped test case belongs to a stage that did run. Use `N/A` or a dash for unknown or inapplicable counts, not zero.
+
 ## 8. 📦 Versions and releases
 
 Tag a version when it is meaningful to you or to a user. Skip tags for typos, private notes, and unfinished work.

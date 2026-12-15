@@ -333,6 +333,42 @@ gh pr merge $number --repo $repo --squash --subject $subject --body-file $bodyFi
 
 CI 原始日志和大体积构建产物优先放在 Actions Artifacts 或合适的报告位置。在 Issue 中简述结论并附证据链接。上传公开附件前，先移除密钥、令牌、隐私数据和未脱敏的内部配置。Issue 表单仅接受指定格式，单张图片上限为 10 MB，支持的文档、文本文件和压缩包每个上限为 25 MB。参见 [GitHub Issue 表单上传限制](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-githubs-form-schema#supported-file-types-and-size-limits)。
 
+### 测试证据与 Job Summary
+
+同一作业分多个阶段运行测试、且各阶段共用同一报告目录时，在后续阶段覆盖之前保留每个阶段的报告。失败阶段的报告同样保留。作业结论为绿色，说明这次运行中的命令通过了，但本身不能说明保留下来的证据完整。证据是否完整，应对照这次运行预期产生的报告范围核实。
+
+默认将证据收集与测试门禁分开。作业结论由原来的测试或检查步骤决定。即使证据处理失败，也要保留原始结果：复制报告、生成摘要或上传失败时，不得掩盖、替换或改写原始测试结果。未经项目明确的验收要求，不额外把证据完整性设为硬门禁。项目确有自身验收需要时，仍可设置这样的门禁。
+
+Job Summary 用于简要、可读地说明这次运行实际覆盖了什么：各阶段的结果、已有的计数、失败的测试、被跳过的测试用例、被跳过或未执行的阶段，以及缺失的报告。原始报告和大体积日志放在 Actions Artifacts。需要复现结论时，在 Issue 或 Pull Request 中链接到该次运行及其 Artifacts。Job Summary 描述的是已保留的证据，本身不能说明版本已可发布，也不能说明兼容性已经完整。
+
+#### Job Summary 示例
+
+以下示例仅作说明，适用于各类测试工具。它不是必选模板，其中的数字也不是实际运行结果。
+
+```markdown
+## CI evidence (example only)
+
+These rows and numbers are illustrative, not results from an actual run.
+Check completeness against the reports this run was expected to produce.
+
+| Stage | Stage outcome | Evidence | Passed | Failed | Skipped test cases |
+| --- | --- | --- | ---: | ---: | ---: |
+| unit | success | present | 35 | 0 | 0 |
+| integration | failure | present | 20 | 1 | 2 |
+| platform | skipped | not expected | N/A | N/A | N/A |
+| packaging | not run | missing | N/A | N/A | N/A |
+```
+
+示例表头为英文，含义如下：
+
+- `Stage`：阶段。
+- `Stage outcome`：阶段结果。`success` 为成功，`failure` 为失败，`skipped` 为阶段被跳过，`not run` 为阶段未执行。
+- `Evidence`：该阶段的报告证据。`present` 为报告存在，`not expected` 为该阶段本就不要求产生报告，`missing` 为预期应有的报告缺失。
+- `Passed` / `Failed`：通过数 / 失败数。
+- `Skipped test cases`：该阶段内被跳过的测试用例数。
+
+阶段被跳过，表示该阶段没有运行，因此没有测试计数。被跳过的测试用例属于已经运行的阶段。计数未知或不适用时，写 `N/A` 或破折号，不用零代替。
+
 ## 8. 📦 版本与发布
 
 版本对你或对使用者有意义时再打标签。错别字、私人笔记和未完成的试验不必发版。
